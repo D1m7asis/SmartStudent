@@ -41,3 +41,8 @@ docs/screenshots*/
 docs/android-preview.png
 scripts/index_study.py
 scripts/study_pages.py
+*.p12
+*.pfx
+*.dpapi
+*.idsig
+keystore.properties
