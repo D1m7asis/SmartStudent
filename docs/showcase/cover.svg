@@ -1,0 +1,18 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="360" viewBox="0 0 1200 360" role="img" aria-labelledby="title">
+<title id="title">SmartStudent · Помощник на лекции</title>
+<defs>
+ <linearGradient id="g" x2="1" y2="0.4"><stop stop-color="#101326"/><stop offset="1" stop-color="#292052"/></linearGradient>
+ <linearGradient id="a"><stop stop-color="#a899ff"/><stop offset="1" stop-color="#60edd0"/></linearGradient>
+</defs>
+<rect width="1200" height="360" rx="28" fill="url(#g)"/>
+<g font-family="Segoe UI,Arial,sans-serif">
+<text x="72" y="85" fill="#79e6cd" font-size="19" font-weight="bold" letter-spacing="4">ANDROID   /   WINDOWS</text>
+<text x="66" y="188" fill="white" font-size="84" font-weight="bold" letter-spacing="-4">SmartStudent</text>
+<text x="72" y="257" fill="#d9d5fa" font-size="31">Речь, слайды и ответы в одном чате</text>
+</g>
+<g transform="translate(910 180)">
+<circle r="148" fill="none" stroke="#a59be3" opacity=".2"/>
+<circle r="118" fill="#16162f" stroke="#a59be3" stroke-opacity=".45"/>
+<path d="M-183 0h53m260 0h53M-92 -9V9m23 -36v54m23 -74v94m23 -74v54M0 -73V73m23 -113v80m23 -97v114m23 -84v54M92 -9V9" stroke="url(#a)" stroke-width="11" stroke-linecap="round"/>
+<path d="M115 -115l7 20 20 7-20 7-7 20-7-20-20-7 20-7z" fill="#8aefd9"/>
+</g></svg>

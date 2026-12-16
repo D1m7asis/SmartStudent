@@ -1,0 +1,105 @@
+<!doctype html>
+<html lang="ru"><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>SmartStudent · Звук лекции</title>
+<style>
+*{box-sizing:border-box}body{margin:0;background:radial-gradient(ellipse at top,#1e3449,#0b1120 75%);min-height:100vh;color:#f4f8ff;font:16px/1.55 "Segoe UI",sans-serif;display:grid;place-items:center}
+main{width:min(92%,570px);padding:clamp(20px,5vw,40px);background:#111e31;border:1px solid #324357;border-radius:26px;box-shadow:0 30px 80px #03091355}
+small{letter-spacing:.16em;color:#74e3c7;font-weight:700}h1{margin:14px 0;font-size:32px;line-height:1.2}
+p{color:#b6c5da}a{color:#80ddff}button{font:inherit;font-weight:600;background:#78ebc6;color:#082b29;padding:14px;width:100%;border:0;border-radius:14px;cursor:pointer}
+button:disabled{opacity:.45;cursor:default}button:hover:enabled{filter:brightness(1.08)}
+#level{height:6px;background:#293d56;border-radius:5px;margin:20px 0;overflow:hidden}i{display:block;width:0;height:100%;background:#78ebc6}
+#status{font-weight:600}#slide{overflow-wrap:anywhere;color:#80ddff}
+</style>
+<main><small>SMARTSTUDENT　/　ПК</small>
+<h1>Звук и слайды лекции</h1>
+<p>Начни лекцию на телефоне. Открой встречу в этом браузере, вернись сюда и выбери вкладку Телемоста с передачей звука.</p>
+<a id="join" hidden target="_blank" rel="noopener noreferrer">Открыть встречу ↗</a>
+<p>Убедись, что участники согласны на расшифровку. При отключении вкладки снова заработает микрофон телефона.</p>
+<div id="status" role="status">Проверяю связь…</div><div id="slide"></div>
+<div id="level"><i></i></div><button disabled>Выбрать вкладку</button></main>
+<script>
+const $=s=>document.querySelector(s),btn=$('button'),info=$('#status'),join=$('#join')
+let session='',active=null,choosing=false
+function stop(message){
+ const a=active
+ active=null
+ if(a){
+ clearInterval(a.timer)
+ a.stream.getTracks().forEach(t=>t.stop())
+ a.ctx?.close()
+ a.socket?.close()
+ }
+ $('i').style.width='0'
+ $('#slide').textContent=''
+ btn.textContent='Выбрать вкладку'
+ info.textContent=message
+}
+async function poll(){
+ try{
+ const res=await fetch('/capture/status',{cache:'no-store',signal:AbortSignal.timeout(3500)})
+ const data=await res.json()
+ if(active && session!==data.id)stop('Лекция завершена')
+ if(!active&&!choosing){
+ if(!data.id)info.textContent='Жду начала лекции на телефоне'
+ else if(data.busy)info.textContent='Захват уже запущен в другом окне'
+ else if(session!==data.id)info.textContent='Лекция началась · микрофон телефона'
+ session=data.id||''
+ join.hidden=!data.url
+ if(data.url)join.href=data.url
+ btn.disabled=!session||data.busy
+ }
+ }catch{stop('Нет связи с сервером');btn.disabled=true;session=''}
+ setTimeout(poll,1800)
+}
+poll()
+btn.onclick=async()=>{
+ if(active)return stop('Захват отключён')
+ choosing=true;btn.disabled=true
+ try{
+ const stream=await navigator.mediaDevices.getDisplayMedia({
+   video:{displaySurface:'browser'},
+   // The automated guest must not feed meeting audio back into a desktop share.
+   audio:navigator.webdriver?{suppressLocalAudioPlayback:true}:true,
+   selfBrowserSurface:'exclude',systemAudio:'exclude'
+ })
+ const a=active={stream}
+ const track=stream.getVideoTracks()[0]
+ if(track.getSettings().displaySurface!=='browser'||!stream.getAudioTracks().length)return stop('Выбери вкладку и включи передачу её звука')
+ stream.getTracks().forEach(t=>t.onended=()=>{if(active===a)stop('Захват завершён')})
+ const ctx=a.ctx=new AudioContext({sampleRate:16000})
+ await ctx.resume()
+ const video=document.createElement('video'),canvas=document.createElement('canvas')
+ video.muted=true;video.srcObject=stream;await video.play()
+ if(active!==a)return
+ const socket=a.socket=new WebSocket('ws://'+location.host+'/capture/'+session)
+ info.textContent='Подключаю звук…'
+ btn.textContent='Отключить вкладку'
+ socket.onclose=()=>{if(active===a)stop('Захват прерван. Проверь подключение и повтори.')}
+ socket.onmessage=e=>{
+ const d=JSON.parse(e.data)
+ if(d.audio)info.textContent='Звук вкладки поступает на ПК'
+ if('slide' in d)$('#slide').textContent=d.slide
+ }
+ socket.onopen=()=>{
+ if(active!==a)return
+ const node=ctx.createScriptProcessor(4096,1,1)
+ ctx.createMediaStreamSource(stream).connect(node);node.connect(ctx.destination)
+ node.onaudioprocess=e=>{
+ if(active!==a||socket.readyState!==1)return
+ if(socket.bufferedAmount>1500000)return stop('Сервер не успевает принять поток')
+ const pcm=Int16Array.from(e.inputBuffer.getChannelData(0),x=>Math.max(-32768,Math.min(32767,x*32768)))
+ $('i').style.width=Math.min(100,Math.max(...pcm)/160)+'%'
+ socket.send(new Blob(['A',pcm]))
+ }
+ a.timer=setInterval(()=>{
+ if(!video.videoWidth||socket.bufferedAmount>64000)return
+ canvas.width=Math.min(1280,video.videoWidth);canvas.height=Math.min(1280,Math.round(canvas.width*video.videoHeight/video.videoWidth))
+ canvas.getContext('2d').drawImage(video,0,0,canvas.width,canvas.height)
+ canvas.toBlob(blob=>{if(blob&&active===a&&socket.readyState===1)socket.send(new Blob(['V',blob]))},'image/jpeg',.83)
+ },1200)
+ }
+ }catch{stop('Не удалось подключить вкладку. Повтори в Chrome или Edge.')}
+ finally{choosing=false;btn.disabled=false}
+}
+window.onpagehide=()=>stop('Отключено')
+</script></html>

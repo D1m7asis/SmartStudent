@@ -1,0 +1,10 @@
+services:
+  searxng:
+    image: searxng/searxng@sha256:5286edb35782454ab8a102c5eff6b54bff745853191b46aeead95f225aa6dfb6
+    ports:
+      - "127.0.0.1:8082:8080"
+    volumes:
+      - ./searxng.yaml:/etc/searxng/settings.yml:ro
+    environment:
+      SEARXNG_SECRET: ${SS_SEARCH_SECRET:?Run scripts/setup.ps1 first}
+    restart: unless-stopped

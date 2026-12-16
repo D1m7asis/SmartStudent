@@ -1,0 +1,59 @@
+[project]
+name = "smartstudent"
+version = "0.1.0"
+description = "Personal, local-first lecture assistant"
+requires-python = ">=3.12,<3.13"
+dependencies = [
+  "fastapi>=0.115,<1", "uvicorn[standard]>=0.34,<1", "httpx>=0.28,<1",
+  "pydantic-settings>=2.8,<3", "python-multipart>=0.0.20,<1",
+  "numpy>=2,<3", "websockets>=15,<16", "pypdf>=5,<7",
+  "python-docx>=1.1,<2", "python-pptx>=1,<2", "pillow>=11,<13",
+  "beautifulsoup4>=4.13,<5", "pypdfium2>=4.30,<6",
+]
+
+[project.optional-dependencies]
+telemost = ["playwright==1.60.0"]
+dev = ["pytest>=8,<10", "pytest-asyncio>=0.25,<2", "ruff>=0.11,<1", "mypy>=1.15,<2"]
+inference = ["faster-whisper>=1.1,<2", "sentence-transformers>=3,<6", "torch==2.10.0", "soundfile>=0.13,<1", "numba>=0.61,<1", "nvidia-cudnn-cu12>=9,<10; sys_platform == 'win32'", "nvidia-cublas-cu12>=12,<13; sys_platform == 'win32'"]
+ocr = ["paddleocr>=3,<4", "paddlepaddle>=3,<4"]
+
+[build-system]
+requires = ["setuptools>=75"]
+build-backend = "setuptools.build_meta"
+
+[[tool.uv.index]]
+name = "pytorch-cu128"
+url = "https://download.pytorch.org/whl/cu128"
+explicit = true
+
+[tool.uv.sources]
+torch = [{ index = "pytorch-cu128", marker = "sys_platform == 'win32'" }]
+
+[tool.setuptools.packages.find]
+where = ["backend"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+asyncio_mode = "auto"
+addopts = "--basetemp=.pytest_cache/tmp"
+
+[tool.ruff]
+line-length = 100
+target-version = "py312"
+
+[tool.ruff.lint]
+select = ["E", "F", "I", "UP", "B", "ASYNC"]
+ignore = ["E501", "B008"]
+
+[tool.mypy]
+python_version = "3.12"
+files = ["backend"]
+check_untyped_defs = true
+ignore_missing_imports = true
+
+[[tool.mypy.overrides]]
+module = ["torch.*", "sentence_transformers.*", "paddleocr.*", "paddle.*", "numpy.*", "pypdf.*", "pypdfium2.*", "pptx.*", "docx.*"]
+follow_imports = "skip"
+
+[tool.setuptools.package-data]
+smartstudent = ["capture.html"]
