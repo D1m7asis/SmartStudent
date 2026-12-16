@@ -28,3 +28,12 @@ def test_distribution_excludes_local_files(tmp_path):
         "scripts/start.ps1",
         "backend/smartstudent/app.py",
     }
+
+
+def test_android_distribution_includes_notices():
+    root = Path(__file__).parents[1]
+    files = runpy.run_path(str(root / "scripts" / "release_files.py"))["source_files"]()
+    notices = list((root / "android/third-party").glob("*.txt"))
+    assert notices and all(path.relative_to(root).as_posix() in files for path in notices)
+    assert "Version 3, 29 June 2007" in files["android/LICENSE"].read_text(encoding="utf8")
+    assert "MIT License" in files["backend/LICENSE"].read_text(encoding="utf8")

@@ -3,7 +3,7 @@ Copyright (c) 2026 SmartStudent contributors
 
 License scope for original SmartStudent files
 
-* android/ — GNU General Public License version 2 only (GPL-2.0-only).
+* android/ — GNU General Public License version 3 only (GPL-3.0-only).
   See android/LICENSE for the full terms.
 * backend/ and all other project files outside android/ — MIT License.
   See backend/LICENSE for the full terms.

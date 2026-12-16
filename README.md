@@ -4,7 +4,7 @@
 
 SmartStudent собирает текст лекции и ответы на вопросы в одном чате. При подключении к видеовстрече можно использовать слайды и материалы курса.
 
-**[Как запустить](#запуск)　·　[Куда положить конспекты](#материалы)　·　[Что уходит с ПК](SECURITY.md)　·　[Как помочь](CONTRIBUTING.md)　·　[Android · GPL-2.0-only](android/LICENSE)　·　[Сервер · MIT](backend/LICENSE)**
+**[Как запустить](#запуск)　·　[Куда положить конспекты](#материалы)　·　[Что уходит с ПК](SECURITY.md)　·　[Как помочь](CONTRIBUTING.md)　·　[Android · GPL-3.0-only](android/LICENSE)　·　[Сервер · MIT](backend/LICENSE)**
 
 <p align="center">
   <img src="docs/showcase/start.png" width="31%" alt="Старт лекции по ссылке или с микрофона">
@@ -50,7 +50,7 @@ cd android
 .\gradlew.bat :app:assembleLite
 ```
 
-Установи `android/app/build/outputs/apk/lite/app-lite.apk`. Это сборка для личной проверки с отладочной подписью.
+Установи `android/app/build/outputs/apk/lite/app-lite.apk`. У этой сборки отладочная подпись. Для выпуска с собственным ключом и передачи исходников см. [инструкцию по распространению](CONTRIBUTING.md#выпуск-apk).
 
 Открой **«Связь» → «Найти компьютер»**. Если компьютер не появился, скопируй адрес из строки `Phone address`. В поле токена вставь значение `SS_APP_TOKEN` из `.env` без имени переменной и знака равенства.
 

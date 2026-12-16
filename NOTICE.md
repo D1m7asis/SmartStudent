@@ -4,7 +4,7 @@
 
 | Часть проекта | Лицензия |
 | --- | --- |
-| Android-клиент в `android/` | [GNU GPL версии 2](android/LICENSE) · `GPL-2.0-only` |
+| Android-клиент в `android/` | [GNU GPL версии 3](android/LICENSE) · `GPL-3.0-only` |
 | Сервер в `backend/`, скрипты, документация и остальные файлы вне `android/` | [MIT](backend/LICENSE) |
 
 Сторонние компоненты сохраняют свои лицензии. Это касается и файлов, которые входят в репозиторий, например Gradle Wrapper.
@@ -13,9 +13,13 @@
 
 - [Gradle Wrapper](https://github.com/gradle/gradle) — Apache 2.0.
 - [Markwon](https://github.com/noties/Markwon) отображает Markdown, таблицы и математическую разметку. Лицензия Apache 2.0.
-- [JLaTeXMath Android](https://github.com/noties/jlatexmath-android) рисует формулы. Лицензия GPL‑2.0.
+- [JLaTeXMath Android 0.2.0](https://github.com/noties/jlatexmath-android/tree/v0.2.0) рисует формулы. В [лицензии модуля](https://github.com/noties/jlatexmath-android/blob/v0.2.0/jlatexmath/LICENSE) разрешена GPL версии 2 или более поздней. Для этой сборки выбрана GPL версии 3. Это позволяет использовать библиотеку вместе с [компонентами Apache 2.0](https://www.apache.org/licenses/GPL-compatibility.html).
+- CommonMark и расширение для таблиц — [BSD 2-Clause](android/third-party/CommonMark.txt).
+- AndroidX, Kotlin, OkHttp, Okio и остальные компоненты из [списка зависимостей](android/third-party/components.txt), кроме оговорённых выше, — [Apache 2.0](android/third-party/Apache-2.0.txt).
 
-**Перед распространением APK** проверь совместимость зависимостей. В текущей сборке есть Markwon под Apache 2.0 и JLaTeXMath Android под GPL‑2.0. [Apache Software Foundation описывает конфликт Apache 2.0 с GPL версии 2](https://www.apache.org/licenses/GPL-compatibility.html). До выпуска нужно подобрать совместимые компоненты или получить необходимые разрешения.
+В APK тексты лицензий лежат в `assets/licenses/`. Лицензии шрифтов JLaTeXMath сохранены в `assets/org/scilab/forge/jlatexmath/fonts/licences/`. Уведомление для списка публичных суффиксов OkHttp находится в `okhttp3/internal/publicsuffix/NOTICE`.
+
+При передаче APK приложи исходники именно этой сборки, инструкции и лицензии. Для скачивания через интернет дай получателям такой же доступ к исходникам без дополнительной платы. Одной ссылки на закрытый репозиторий для посторонних недостаточно. См. [раздел 6 GPLv3](android/LICENSE).
 
 ## Распознавание и ответы
 

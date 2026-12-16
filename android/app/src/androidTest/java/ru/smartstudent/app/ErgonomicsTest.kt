@@ -10,12 +10,16 @@ import android.graphics.Rect
 import android.os.Bundle
 import android.os.SystemClock
 import android.provider.Settings
+import android.text.Spanned
 import android.view.InputDevice
 import android.view.MotionEvent
 import android.view.accessibility.AccessibilityNodeInfo
+import android.widget.TextView
+import androidx.core.view.allViews
 import androidx.test.core.app.ActivityScenario
 import androidx.test.ext.junit.runners.AndroidJUnit4
 import androidx.test.platform.app.InstrumentationRegistry
+import io.noties.markwon.ext.latex.JLatexAsyncDrawableSpan
 import kotlinx.coroutines.runBlocking
 import org.json.JSONArray
 import org.json.JSONObject
@@ -315,6 +319,24 @@ class ErgonomicsTest {
             assertFalse(visible("example.org"))
             val image = awaitDescription("Увеличить иллюстрацию")
             assertEquals(1, imageReads.get())
+            // ModalBottomSheet has its own window. Text alone also passes on raw TeX fallback.
+            if (android.os.Build.VERSION.SDK_INT >= 29) {
+                val deadline = SystemClock.uptimeMillis() + 8000
+                var rendered = 0
+                do {
+                    instrumentation.runOnMainSync {
+                        rendered = android.view.inspector.WindowInspector.getGlobalWindowViews()
+                            .asSequence().flatMap { it.allViews }.filterIsInstance<TextView>().sumOf { view ->
+                                val text = view.text as? Spanned ?: return@sumOf 0
+                                text.getSpans(0, text.length, JLatexAsyncDrawableSpan::class.java)
+                                    .count { it.drawable.hasResult() && !it.drawable.bounds.isEmpty }
+                            }
+                    }
+                    if (rendered == 4) break
+                    Thread.sleep(100)
+                } while (SystemClock.uptimeMillis() < deadline)
+                assertEquals("Inline, display and two fraction formulas", 4, rendered)
+            }
             screenshot("qa-math.png")
             assertTrue(image.performAction(AccessibilityNodeInfo.ACTION_CLICK))
             awaitDescription("Иллюстрация к ответу")

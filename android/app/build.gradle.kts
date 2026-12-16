@@ -10,8 +10,8 @@ android {
         applicationId = "ru.smartstudent.app"
         minSdk = 26
         targetSdk = 36
-        versionCode = 10
-        versionName = "0.7.0"
+        versionCode = 11
+        versionName = "0.7.1"
         testInstrumentationRunner = "androidx.test.runner.AndroidJUnitRunner"
     }
     buildFeatures { compose = true; buildConfig = true }
@@ -46,4 +46,31 @@ dependencies {
     androidTestImplementation("androidx.test:runner:1.7.0")
     androidTestImplementation("androidx.test.ext:junit:1.3.0")
     androidTestImplementation("androidx.test:rules:1.7.0")
+}
+
+// Keep the license texts inside the APK and in the source distribution identical.
+abstract class LicenseAssets : DefaultTask() {
+    @get:InputFiles
+    abstract val texts: ConfigurableFileCollection
+
+    @get:OutputDirectory
+    abstract val outputDir: DirectoryProperty
+
+    @TaskAction
+    fun writeNotices() {
+        val folder = outputDir.get().dir("licenses").asFile
+        folder.mkdirs()
+        texts.files.forEach { file ->
+            val name = if (file.name == "LICENSE") "GPL-3.0.txt" else file.name
+            file.copyTo(folder.resolve(name), overwrite = true)
+        }
+    }
+}
+
+androidComponents.onVariants { variant ->
+    val notices = tasks.register<LicenseAssets>("${variant.name}LicenseAssets") {
+        texts.from(rootProject.file("LICENSE"), rootProject.file("../NOTICE.md"),
+            rootProject.fileTree("third-party") { include("*.txt") })
+    }
+    variant.sources.assets?.addGeneratedSourceDirectory(notices, LicenseAssets::outputDir)
 }
