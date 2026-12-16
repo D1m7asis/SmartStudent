@@ -69,7 +69,7 @@ class LectureService : Service() {
         val open = PendingIntent.getActivity(this, 0, Intent(this, MainActivity::class.java), PendingIntent.FLAG_IMMUTABLE)
         val stop = PendingIntent.getService(this, 1, Intent(this, LectureService::class.java).setAction("STOP"), PendingIntent.FLAG_IMMUTABLE)
         return NotificationCompat.Builder(this, "lecture").setSmallIcon(android.R.drawable.ic_btn_speak_now)
-            .setContentTitle("Умный студент").setContentText(text).setContentIntent(open).setOngoing(true)
+            .setContentTitle("SmartStudent").setContentText(text).setContentIntent(open).setOngoing(true)
             .addAction(android.R.drawable.ic_media_pause, "Остановить", stop).build()
     }
 
@@ -85,7 +85,7 @@ class LectureService : Service() {
                 } catch (_: Exception) {
                     recorder?.release()
                     recorder = null
-                    LectureState.status("Микрофон недоступен. Проверьте разрешение.")
+                    LectureState.status("Микрофон недоступен. Проверь разрешение.")
                 }
             }
             return START_NOT_STICKY
@@ -93,7 +93,7 @@ class LectureService : Service() {
         if (active.get() || stopping.get()) return START_NOT_STICKY
         val settings = ConnectionSettings(this)
         try { api = Api(settings.baseUrl, settings.token) }
-        catch (_: Exception) { LectureState.status("Проверьте настройки подключения"); stopSelf(); return START_NOT_STICKY }
+        catch (_: Exception) { LectureState.status("Проверь настройки подключения"); stopSelf(); return START_NOT_STICKY }
         session = intent?.getStringExtra("session") ?: ""
         if (session.isBlank()) { stopSelf(); return START_NOT_STICKY }
         val manager = getSystemService(NotificationManager::class.java)
@@ -107,7 +107,7 @@ class LectureService : Service() {
             } else openMicrophone()
             wakeLock = getSystemService(PowerManager::class.java).newWakeLock(PowerManager.PARTIAL_WAKE_LOCK, "SmartStudent:Lecture").apply { acquire(3 * 60 * 60 * 1000L) }
         } catch (_: Exception) {
-            LectureState.status(if (remote) "Не удалось запустить встречу" else "Микрофон недоступен. Разрешите запись и начните из открытого приложения.")
+            LectureState.status(if (remote) "Не удалось запустить встречу" else "Микрофон недоступен. Разреши запись и запусти её из приложения.")
             stopLecture(); return START_NOT_STICKY
         }
         active.set(true)

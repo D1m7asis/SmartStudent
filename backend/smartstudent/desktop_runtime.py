@@ -93,10 +93,10 @@ class DesktopRuntime:
             if self.cancel.wait(0.5):
                 raise LauncherError("Запуск остановлен")
             if time.monotonic() > deadline:
-                raise LauncherError(f"{component}: время ожидания истекло. Откройте журнал.")
+                raise LauncherError(f"{component}: время ожидания истекло. Открой журнал.")
             process = self.owned.get(component)
             if process and process.poll() is not None:
-                raise LauncherError(f"{component}: процесс завершился. Откройте журнал.")
+                raise LauncherError(f"{component}: процесс завершился. Открой журнал.")
 
     def spawn(self, component: str, args: list[str]) -> None:
         if self.cancel.is_set():
@@ -153,7 +153,7 @@ class DesktopRuntime:
         result = self.command(["taskkill.exe", "/PID", str(int(identity["ProcessId"])), "/T", "/F"])
         if result.returncode:
             raise LauncherError(
-                "Не удалось обновить сервер. Закройте его прежнее окно и повторите запуск."
+                "Не удалось обновить сервер. Закрой его прежнее окно и повтори запуск."
             )
         self.wait(lambda: not self.port_open(8000), 10, "api")
         # An older start.ps1 may now release its own model processes in finally.
@@ -210,7 +210,7 @@ class DesktopRuntime:
             self.emit("overall", "Проверяю компоненты…")
             if not self.python.is_file():
                 raise LauncherError(
-                    "Нет Python-окружения. Выполните scripts/setup.ps1 -DownloadModels один раз."
+                    "Нет Python-окружения. Выполни scripts/setup.ps1 -DownloadModels один раз."
                 )
             existing = self.health()
             if existing:
@@ -223,7 +223,7 @@ class DesktopRuntime:
                 response = self.client.get("http://127.0.0.1:8000/discovery")
                 if response.is_success != lan:
                     raise LauncherError(
-                        "Работающий сервер использует другой режим подключения (без LAN или с LAN). Нажмите «Остановить» перед сменой режима."
+                        "Работающий сервер использует другой режим подключения (без LAN или с LAN). Нажми «Остановить» перед сменой режима."
                     )
 
             new_llm = not self.port_open(8081)
@@ -232,7 +232,7 @@ class DesktopRuntime:
                 model = self.root / "models/Qwen3-4B-Instruct-2507-Q4_K_M.gguf"
                 if not binary or not model.is_file():
                     raise LauncherError(
-                        "Модель не найдена. Выполните scripts/setup.ps1 -DownloadModels один раз."
+                        "Модель не найдена. Выполни scripts/setup.ps1 -DownloadModels один раз."
                     )
                 self.emit("llm", "Загружаю Qwen на видеокарту…")
                 self.spawn(
@@ -295,14 +295,14 @@ class DesktopRuntime:
                 "overall",
                 "Готово. Можно начинать лекцию на телефоне."
                 if self.address
-                else "ПК готов. Завершите настройку подключения ниже.",
+                else "ПК готов. Заверши настройку подключения ниже.",
             )
         except Exception as exc:
             self.emit(
                 "overall",
                 str(exc)
                 if isinstance(exc, LauncherError)
-                else f"Ошибка запуска ({type(exc).__name__}). Откройте журнал.",
+                else f"Ошибка запуска ({type(exc).__name__}). Открой журнал.",
             )
             created = {
                 name
@@ -426,7 +426,7 @@ class DesktopRuntime:
             )
             addresses = result.stdout.strip().splitlines()
             if not addresses:
-                self.emit("connection", "Нет подходящего LAN-адреса. Используйте Tailscale.")
+                self.emit("connection", "Нет подходящего LAN-адреса. Используй Tailscale.")
                 return
             self.address = "http://" + addresses[0].strip() + ":8000"
             self.emit("connection", "LAN включён · нужен доступ через брандмауэр")
@@ -436,13 +436,13 @@ class DesktopRuntime:
             Path(os.environ.get("ProgramFiles", r"C:\Program Files")) / "Tailscale/tailscale.exe"
         )
         if not tailscale.is_file():
-            self.emit("connection", "Установите Tailscale или выберите LAN")
+            self.emit("connection", "Установи Tailscale или выбери LAN")
             return
         try:
             result = self.command([str(tailscale), "status", "--json"])
             status = json.loads(result.stdout) if result.stdout.strip() else {}
             if status.get("BackendState") != "Running":
-                self.emit("connection", "Войдите в Tailscale на ПК и телефоне")
+                self.emit("connection", "Войди в Tailscale на ПК и телефоне")
                 return
             name = status.get("Self", {}).get("DNSName", "").rstrip(".")
             if not name:
@@ -464,9 +464,9 @@ class DesktopRuntime:
                 response.raise_for_status()
                 self.emit("connection", "Tailscale готов · HTTPS проверен")
             except httpx.HTTPError:
-                self.emit("connection", "Tailscale включён · проверьте адрес с телефона")
+                self.emit("connection", "Tailscale включён · проверь адрес с телефона")
         except (OSError, subprocess.SubprocessError, ValueError, LauncherError):
-            self.emit("connection", "Tailscale недоступен · проверьте вход и подключение")
+            self.emit("connection", "Tailscale недоступен · проверь вход и подключение")
 
     def stop_owned(self, only: set[str] | None = None) -> None:
         # Never stop pre-existing model processes, Docker Desktop, or Tailscale.
@@ -490,12 +490,12 @@ class DesktopRuntime:
                     self.owned.pop(component, None)
                     self.emit(component, "Остановлен этим окном")
                 except (OSError, subprocess.SubprocessError):
-                    self.emit(component, "Не удалось остановить процесс; проверьте журнал")
+                    self.emit(component, "Не удалось остановить процесс. Проверь журнал")
 
     def stop(self) -> None:
         self.cancel.set()
         with self.operation:
             self.stop_owned()
             if self.owned:
-                raise LauncherError("Не удалось остановить все компоненты; повторите остановку")
+                raise LauncherError("Не удалось остановить все компоненты; повтори остановку")
             self.emit("overall", "Компоненты этого окна остановлены")

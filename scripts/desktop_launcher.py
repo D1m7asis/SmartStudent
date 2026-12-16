@@ -15,7 +15,7 @@ from smartstudent.config import Settings
 from smartstudent.desktop_runtime import DesktopRuntime, hidden_options
 
 ROOT = Path(__file__).resolve().parents[1]
-TITLE = "Умный студент — запуск на ПК"
+TITLE = "SmartStudent — запуск на ПК"
 
 
 class LauncherWindow:
@@ -29,47 +29,47 @@ class LauncherWindow:
         self.root.title(TITLE)
         self.root.geometry("740x650")
         self.root.minsize(680, 630)
-        self.root.configure(bg="#101b22")
+        self.root.configure(bg="#0d1014")
         style = ttk.Style(root)
         style.theme_use("clam")
-        style.configure("TFrame", background="#101b22")
-        style.configure("TLabel", background="#101b22", foreground="#e9f2f0", font=("Segoe UI", 11))
-        style.configure("Title.TLabel", font=("Segoe UI", 22, "bold"), foreground="#82d4bd")
-        style.configure("Hint.TLabel", foreground="#a4b9bc", font=("Segoe UI", 10))
+        style.configure("TFrame", background="#0d1014")
+        style.configure("TLabel", background="#0d1014", foreground="#e9f2f0", font=("Segoe UI", 11))
+        style.configure("Title.TLabel", font=("Segoe UI", 22, "bold"), foreground="#85c6ff")
+        style.configure("Hint.TLabel", foreground="#b4c2d0", font=("Segoe UI", 10))
         style.configure(
             "TButton",
             font=("Segoe UI", 11),
             padding=(12, 8),
-            background="#254f47",
+            background="#213345",
             foreground="#e9f2f0",
         )
         style.map(
             "TButton",
-            background=[("active", "#346b5f"), ("disabled", "#203139")],
+            background=[("active", "#193d60"), ("disabled", "#203139")],
             foreground=[("disabled", "#829397")],
         )
-        style.configure("Primary.TButton", background="#82d4bd", foreground="#12332b")
+        style.configure("Primary.TButton", background="#85c6ff", foreground="#0b1926")
         style.map(
             "Primary.TButton",
-            background=[("active", "#9ce4d0"), ("disabled", "#203139")],
+            background=[("active", "#a2d5ff"), ("disabled", "#203139")],
             foreground=[("disabled", "#829397")],
         )
-        style.configure("TEntry", fieldbackground="#20363e", foreground="#e9f2f0")
-        style.map("TEntry", fieldbackground=[("readonly", "#20363e")])
-        style.configure("Horizontal.TProgressbar", background="#82d4bd", troughcolor="#20363e")
+        style.configure("TEntry", fieldbackground="#1b232d", foreground="#e9f2f0")
+        style.map("TEntry", fieldbackground=[("readonly", "#1b232d")])
+        style.configure("Horizontal.TProgressbar", background="#85c6ff", troughcolor="#1b232d")
         style.configure(
-            "TRadiobutton", background="#101b22", foreground="#e9f2f0", font=("Segoe UI", 10)
+            "TRadiobutton", background="#0d1014", foreground="#e9f2f0", font=("Segoe UI", 10)
         )
-        style.map("TRadiobutton", background=[("active", "#20363e")])
+        style.map("TRadiobutton", background=[("active", "#1b232d")])
         style.configure(
-            "TCheckbutton", background="#101b22", foreground="#e9f2f0", font=("Segoe UI", 10)
+            "TCheckbutton", background="#0d1014", foreground="#e9f2f0", font=("Segoe UI", 10)
         )
-        style.map("TCheckbutton", background=[("active", "#20363e")])
+        style.map("TCheckbutton", background=[("active", "#1b232d")])
         frame = ttk.Frame(root, padding=24)
         frame.pack(fill="both", expand=True)
-        ttk.Label(frame, text="Умный студент", style="Title.TLabel").pack(anchor="w")
+        ttk.Label(frame, text="SmartStudent", style="Title.TLabel").pack(anchor="w")
         ttk.Label(
-            frame, text="Домашний ПК готовит ответы, телефон слушает лекцию.", style="Hint.TLabel"
+            frame, text="Выбери сеть, запусти сервер и подключи телефон.", style="Hint.TLabel"
         ).pack(anchor="w", pady=(2, 12))
         preferences = self.preferences()
         self.lan = tk.BooleanVar(value=preferences.get("lan", False))
@@ -145,7 +145,7 @@ class LauncherWindow:
         ttk.Button(tools, text="Журнал", command=self.open_logs).pack(side="left")
         ttk.Button(tools, text="Настроить LAN…", command=self.setup_lan).pack(side="left", padx=8)
         self.hint = tk.StringVar(
-            value="Крестик сворачивает окно. Для выхода используйте «Остановить»."
+            value="Крестик свернёт окно. Чтобы завершить работу, нажми «Остановить»."
         )
         ttk.Label(frame, textvariable=self.hint, style="Hint.TLabel", wraplength=670).pack(
             anchor="w", pady=(12, 0)
@@ -166,7 +166,7 @@ class LauncherWindow:
         if value:
             self.root.clipboard_clear()
             self.root.clipboard_append(value)
-            self.hint.set("Скопировано. Токен храните у себя, не публикуйте его.")
+            self.hint.set("Готово. Не отправляй токен другим людям.")
 
     def controls(self, busy: bool) -> None:
         self.busy = busy
@@ -218,7 +218,7 @@ class LauncherWindow:
                 self.messages.put(("stopped", ""))
             except Exception:
                 self.messages.put(
-                    ("stop_failed", "Не удалось остановить один из процессов. Откройте журнал.")
+                    ("stop_failed", "Не удалось остановить один из процессов. Открой журнал.")
                 )
 
         threading.Thread(target=work, daemon=True).start()
@@ -266,7 +266,7 @@ class LauncherWindow:
             and self.failed_api_pid != process.pid
         ):
             self.failed_api_pid = process.pid
-            self.overall.set("Сервер остановился. Нажмите «Запустить» для восстановления.")
+            self.overall.set("Сервер остановился. Нажми «Запустить» для восстановления.")
             self.components["api"].set("Не работает · подключение телефона недоступно")
             self.progress.configure(value=0)
         self.root.after(100, self.pump)
@@ -299,7 +299,7 @@ class LauncherWindow:
             0,
         )
         self.hint.set(
-            "Подтвердите запрос Windows, затем запустите режим LAN."
+            "Подтверди запрос Windows, затем запусти режим LAN."
             if result and result > 32
             else "Настройка LAN не запущена; можно продолжить через Tailscale."
         )
@@ -342,8 +342,8 @@ def main() -> None:
     except Exception:
         root.withdraw()
         messagebox.showerror(
-            "Умный студент",
-            "Проверьте локальный .env. Для первого запуска выполните scripts/setup.ps1 -DownloadModels.",
+            "SmartStudent",
+            "Проверь локальный .env. Для первого запуска выполни scripts/setup.ps1 -DownloadModels.",
             parent=root,
         )
         root.destroy()

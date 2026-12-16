@@ -46,7 +46,7 @@ object LectureState {
         } catch (e: CancellationException) {
             throw e
         } catch (_: Exception) {
-            error = "Нет подтверждения от ПК. Проверьте связь и список ответов."
+            error = "Нет подтверждения от ПК. Проверь связь и список ответов."
             return false
         } finally {
             view.update { if (it.session == current.session) it.copy(requesting = false, requestError = error) else it }

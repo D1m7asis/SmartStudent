@@ -65,7 +65,7 @@ internal fun Telemost(session: String, events: List<JSONObject>, api: Api, remot
                 if (connected) Text(if (remoteOnly) "Отключить встречу? Микрофон телефона останется выключенным."
                     else "Отключить встречу и вернуться к микрофону телефона?")
                 else {
-                Text("SmartStudent войдёт с ПК без камеры и микрофона. Получи согласие на расшифровку и захват экрана. " +
+                Text("Я зайду с ПК без камеры и микрофона. Спроси, можно ли расшифровывать речь и сохранять кадры. " +
                     if (remoteOnly) "Микрофон телефона выключен." else "До подключения слушает телефон.")
                 OutlinedTextField(url, { url = it; error = false }, singleLine = true,
                     label = { Text("Ссылка на встречу") }, isError = error)

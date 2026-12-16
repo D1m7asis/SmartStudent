@@ -1,18 +1,36 @@
-<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="360" viewBox="0 0 1200 360" role="img" aria-labelledby="title">
-<title id="title">SmartStudent · Помощник на лекции</title>
+<svg xmlns="http://www.w3.org/2000/svg" width="1280" height="460" viewBox="0 0 1280 460" role="img" aria-labelledby="title">
+<title id="title">SmartStudent — от вопроса на лекции до ответа на телефоне</title>
 <defs>
- <linearGradient id="g" x2="1" y2="0.4"><stop stop-color="#101326"/><stop offset="1" stop-color="#292052"/></linearGradient>
- <linearGradient id="a"><stop stop-color="#a899ff"/><stop offset="1" stop-color="#60edd0"/></linearGradient>
+  <pattern id="grid" width="29" height="29" patternUnits="userSpaceOnUse"><circle cx="2" cy="2" r="1.5" fill="#422512" opacity=".26"/></pattern>
+  <clipPath id="edge"><path d="M0 0H1280V400L1220 460H0Z"/></clipPath>
 </defs>
-<rect width="1200" height="360" rx="28" fill="url(#g)"/>
-<g font-family="Segoe UI,Arial,sans-serif">
-<text x="72" y="85" fill="#79e6cd" font-size="19" font-weight="bold" letter-spacing="4">ANDROID   /   WINDOWS</text>
-<text x="66" y="188" fill="white" font-size="84" font-weight="bold" letter-spacing="-4">SmartStudent</text>
-<text x="72" y="257" fill="#d9d5fa" font-size="31">Речь, слайды и ответы в одном чате</text>
-</g>
-<g transform="translate(910 180)">
-<circle r="148" fill="none" stroke="#a59be3" opacity=".2"/>
-<circle r="118" fill="#16162f" stroke="#a59be3" stroke-opacity=".45"/>
-<path d="M-183 0h53m260 0h53M-92 -9V9m23 -36v54m23 -74v94m23 -74v54M0 -73V73m23 -113v80m23 -97v114m23 -84v54M92 -9V9" stroke="url(#a)" stroke-width="11" stroke-linecap="round"/>
-<path d="M115 -115l7 20 20 7-20 7-7 20-7-20-20-7 20-7z" fill="#8aefd9"/>
+<g clip-path="url(#edge)" font-family="Segoe UI,Arial,sans-serif">
+  <rect width="1280" height="460" fill="#101419"/>
+  <path d="M812 0H1280V460H738V74Z" fill="#ff632f"/>
+  <path d="M812 0H1280V460H738V74Z" fill="url(#grid)"/>
+  <path d="M60 65L72 53H114V95L102 107H60Z" fill="#ff632f"/>
+  <path d="M71 76v8m8-13v18m8-25v32m8-21v10m8-14v18" stroke="#101419" stroke-width="4" stroke-linecap="round"/>
+  <g font-size="19" font-weight="600" letter-spacing="3" fill="#a2d5ff">
+    <text x="136" y="87">ANDROID  +  WINDOWS</text>
+  </g>
+  <text x="52" y="229" font-size="105" letter-spacing="-6" font-weight="750" fill="#faf9f5">SmartStudent</text>
+  <g fill="#e9edf3" font-size="34" letter-spacing="-.8">
+    <text x="59" y="308">Вопрос прозвучал на лекции.</text>
+    <text x="59" y="354">Разбор — на телефоне.</text>
+  </g>
+  <path d="M60 404H660" stroke="#45515e" stroke-width="2"/>
+  <path d="M60 404H234" stroke="#89caff" stroke-width="4"/>
+  <circle cx="234" cy="404" r="7" fill="#89caff"/>
+  <g transform="rotate(-8 1000 220)">
+    <path d="M850 88H1150V371H850Z" fill="#11171e"/>
+    <path d="M830 70H1130V353H830Z" fill="#f9f6eb"/>
+    <path d="M856 126H1104M856 170H1104M856 214H1104M856 258H1104M856 302H1104M900 106V324M945 106V324M990 106V324M1035 106V324M1080 106V324" stroke="#d0d8dd" stroke-width="1.6"/>
+    <path d="M862 134Q978 462 1094 134" stroke="#1671bd" stroke-width="9" fill="none"/>
+    <circle cx="978" cy="298" r="11" fill="#ff632f" stroke="#101419" stroke-width="4"/>
+    <text x="856" y="111" font-family="Georgia,serif" font-size="29" font-style="italic" fill="#101419">f(x) = x²</text>
+  </g>
+  <g transform="translate(1020 265) rotate(7)">
+    <path d="M0 22L22 0H204V100H60L29 129V100H0Z" fill="#101419"/>
+    <path d="M24 46V54M38 36V64M52 24V76M66 40V60M80 31V69M94 20V80M108 29V71M122 41V59M136 32V68M150 24V76M164 38V62M178 45V55" stroke="#85c6ff" stroke-width="7" stroke-linecap="round"/>
+  </g>
 </g></svg>

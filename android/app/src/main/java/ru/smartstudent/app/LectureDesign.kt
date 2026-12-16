@@ -1,7 +1,6 @@
 package ru.smartstudent.app
 
 import androidx.compose.foundation.Canvas
-import androidx.compose.foundation.background
 import androidx.compose.foundation.layout.*
 import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.material3.*
@@ -9,7 +8,6 @@ import androidx.compose.runtime.Composable
 import androidx.compose.runtime.remember
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
-import androidx.compose.ui.draw.clip
 import androidx.compose.ui.geometry.Offset
 import androidx.compose.ui.graphics.*
 import androidx.compose.ui.graphics.drawscope.Stroke
@@ -20,15 +18,15 @@ import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
 
 internal val StudentColors = darkColorScheme(
-    background = Color(0xFF0D101A), surface = Color(0xFF0D101A),
-    surfaceContainerLow = Color(0xFF151926), surfaceContainer = Color(0xFF1A1F30),
-    surfaceContainerHigh = Color(0xFF20263A), surfaceContainerHighest = Color(0xFF2A3046),
-    onSurface = Color(0xFFF4F5FF), onBackground = Color(0xFFF4F5FF),
-    onSurfaceVariant = Color(0xFFAAB4CE), outline = Color(0xFF8390B0), outlineVariant = Color(0xFF30384F),
-    primary = Color(0xFFBAAEFF), onPrimary = Color(0xFF171433),
-    primaryContainer = Color(0xFF332F57), onPrimaryContainer = Color(0xFFDAD4FF),
-    secondaryContainer = Color(0xFF242B41), onSecondaryContainer = Color(0xFFD1D8F1),
-    tertiary = Color(0xFF68E1CA), error = Color(0xFFFF969E)
+    background = Color(0xFF0D1014), surface = Color(0xFF0D1014),
+    surfaceContainerLow = Color(0xFF161C23), surfaceContainer = Color(0xFF1B232D),
+    surfaceContainerHigh = Color(0xFF212D3B), surfaceContainerHighest = Color(0xFF303B48),
+    onSurface = Color(0xFFF8F9F7), onBackground = Color(0xFFF8F9F7),
+    onSurfaceVariant = Color(0xFFB4C2D0), outline = Color(0xFF8597A8), outlineVariant = Color(0xFF354353),
+    primary = Color(0xFF85C6FF), onPrimary = Color(0xFF0B1926),
+    primaryContainer = Color(0xFF193D60), onPrimaryContainer = Color(0xFFD7EDFF),
+    secondaryContainer = Color(0xFF213345), onSecondaryContainer = Color(0xFFD4E9FF),
+    tertiary = Color(0xFF65E0B5), error = Color(0xFFFF969E)
 )
 
 @Composable
@@ -68,11 +66,10 @@ internal fun Glyph(mark: Mark, size: Int = 18, tint: Color = LocalContentColor.c
 @Composable
 internal fun ActionButton(label: String, mark: Mark, enabled: Boolean, modifier: Modifier = Modifier, onClick: () -> Unit) {
     val shape = RoundedCornerShape(15.dp)
-    val brush = Brush.horizontalGradient(listOf(Color(0xFFCAB8FF), Color(0xFFAAA6FF), Color(0xFF96C4FF)))
     Button(onClick = onClick, enabled = enabled, shape = shape,
         contentPadding = PaddingValues(horizontal = 10.dp, vertical = 8.dp),
-        modifier = modifier.heightIn(min = 48.dp).clip(shape).then(if (enabled) Modifier.background(brush) else Modifier),
-        colors = ButtonDefaults.buttonColors(containerColor = Color.Transparent)) {
+        modifier = modifier.heightIn(min = 48.dp),
+        colors = ButtonDefaults.buttonColors(containerColor = MaterialTheme.colorScheme.primary)) {
         Glyph(mark, 19)
         Spacer(Modifier.width(8.dp))
         Text(label, fontSize = 14.sp, fontWeight = FontWeight.Bold)
@@ -83,25 +80,30 @@ internal fun ActionButton(label: String, mark: Mark, enabled: Boolean, modifier:
 internal fun MicArtwork(modifier: Modifier) {
     Box(modifier, contentAlignment = Alignment.Center) {
         Canvas(Modifier.fillMaxSize()) {
-            val radius = minOf(size.height * 0.22f, 39.dp.toPx())
-            drawCircle(Brush.radialGradient(listOf(Color(0x664D4AAB), Color.Transparent),
-                radius = radius * 3.1f), radius * 3.1f)
-            val levels = listOf(4, 9, 16, 7, 23, 12, 6, 15, 9, 5, 3, 7, 3, 1)
-            val step = (center.x - radius * 1.65f) / levels.size
+            val unit = minOf(size.width / 350f, size.height / 108f)
+            val levels = listOf(9, 19, 12, 28, 41, 23, 14, 32, 19, 9, 14, 7, 3)
             for (side in listOf(-1, 1)) {
-                val hue = if (side < 0) Color(0xFFBFA4FF) else Color(0xFF86DCFF)
                 levels.forEachIndexed { index, level ->
-                    val x = center.x + side * (radius * 1.65f + index * step)
-                    val dy = level * radius / 40f
-                    drawLine(hue.copy(alpha = 1f - index * 0.06f), Offset(x, center.y - dy),
-                        Offset(x, center.y + dy), minOf(3.dp.toPx(), step * 0.55f), StrokeCap.Round)
+                    val x = center.x + side * (53 + index * 10) * unit
+                    val dy = level * unit
+                    val ink = if (index < 6) Color(0xFF83C5FF) else Color(0xFF4276A3)
+                    drawLine(ink, Offset(x, center.y - dy), Offset(x, center.y + dy),
+                        5f * unit, StrokeCap.Round)
                 }
             }
-            for (i in 1..3) drawCircle(Color(0xFFBCACFF).copy(alpha = 0.31f / i),
-                radius * (1f + i * 0.18f), style = Stroke(1.dp.toPx()))
-            drawCircle(Brush.linearGradient(listOf(Color(0xFFCFB9FF), Color(0xFF92B6FF)),
-                start = center - Offset(radius, radius), end = center + Offset(radius, radius)), radius)
+            scale(unit, pivot = center) {
+                val tile = Path().apply {
+                    moveTo(center.x - 38, center.y - 22)
+                    lineTo(center.x - 22, center.y - 38)
+                    lineTo(center.x + 38, center.y - 38)
+                    lineTo(center.x + 38, center.y + 22)
+                    lineTo(center.x + 22, center.y + 38)
+                    lineTo(center.x - 38, center.y + 38)
+                    close()
+                }
+                drawPath(tile, Color(0xFFFF632F))
+            }
         }
-        Glyph(Mark.Mic, 32, MaterialTheme.colorScheme.onPrimary)
+        Glyph(Mark.Mic, 34, Color(0xFF101317))
     }
 }

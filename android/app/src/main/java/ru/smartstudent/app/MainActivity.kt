@@ -71,7 +71,7 @@ fun StudentApp() {
         val enabled = Settings.canDrawOverlays(context)
         preferences.edit().putBoolean("overlay", enabled).apply()
         LectureState.view.value = LectureState.view.value.copy(overlay = enabled)
-        if (!enabled) error = "Разрешите показ поверх других приложений, чтобы включить плавающее окно."
+        if (!enabled) error = "Для плавающего окна разреши показ поверх других приложений."
     }
 
     fun toggleOverlay() {
@@ -83,7 +83,7 @@ fun StudentApp() {
             LectureState.view.value = LectureState.view.value.copy(overlay = true)
         } else {
             runCatching { overlayPermission.launch(Intent(Settings.ACTION_MANAGE_OVERLAY_PERMISSION, Uri.parse("package:${context.packageName}"))) }
-                .onFailure { error = "Откройте настройки Android → Приложения → Специальный доступ → Поверх других приложений." }
+                .onFailure { error = "Открой настройки Android → Приложения → Специальный доступ → Поверх других приложений." }
         }
     }
 
@@ -98,7 +98,7 @@ fun StudentApp() {
     }
 
     fun start(meeting: String? = null) = action {
-        val client = api ?: error("Настройте сервер")
+        val client = api ?: error("Подключи компьютер")
         if (meeting == null && lecture.running && lecture.remoteOnly) {
             val sid = lecture.session
             client.telemost(sid, "stop")
@@ -123,7 +123,7 @@ fun StudentApp() {
 
     val permission = rememberLauncherForActivityResult(ActivityResultContracts.RequestMultiplePermissions()) { grants ->
         if (grants[Manifest.permission.RECORD_AUDIO] == true) start()
-        else error = "Для лекции нужно разрешение на микрофон"
+        else error = "Чтобы записать звук с телефона, разреши доступ к микрофону."
     }
     val colors = MaterialTheme.colorScheme
     if (showSettings) AlertDialog(onDismissRequest = { if (api != null) showSettings = false },
@@ -137,16 +137,16 @@ fun StudentApp() {
                 modifier = Modifier.semantics { contentDescription = "Закрыть" }) { Glyph(Mark.Close, 20) }
         } },
         text = { Column(Modifier.verticalScroll(rememberScrollState()), verticalArrangement = Arrangement.spacedBy(8.dp)) {
-            Text("Найдите компьютер в своей сети или введите его адрес.", style = MaterialTheme.typography.bodyMedium)
+            Text("Запусти сервер на ПК. Найди его в сети или введи адрес вручную.", style = MaterialTheme.typography.bodyMedium)
             FilledTonalButton(modifier = Modifier.fillMaxWidth(), shape = RoundedCornerShape(14.dp),
                 enabled = !scanning && !lecture.running, onClick = {
                 scope.launch {
-                    scanning = true; scanMessage = "Ищу ПК в доступных сетях…"
+                    scanning = true; scanMessage = "Ищу компьютер…"
                     try {
                         discovered = ServerDiscovery.scan(url)
-                        scanMessage = if (discovered.isEmpty()) "ПК не найден. Проверьте, что сервер запущен, или укажите адрес вручную." else "Выберите компьютер"
+                        scanMessage = if (discovered.isEmpty()) "Не вижу компьютер. Проверь, что сервер запущен, и введи адрес вручную." else "Выбери компьютер"
                     } catch (e: CancellationException) { throw e }
-                    catch (_: Exception) { scanMessage = "Поиск недоступен. Введите локальный IP компьютера вручную." }
+                    catch (_: Exception) { scanMessage = "Поиск не сработал. Введи IP компьютера вручную." }
                     finally { scanning = false }
                 }
             }) { Text(if (scanning) "Поиск…" else "Найти компьютер") }
@@ -157,12 +157,12 @@ fun StudentApp() {
                 label = { Text("Адрес компьютера", fontSize = 14.sp) },
                 placeholder = { Text("http://192.168.1.10:8000", fontSize = 14.sp) },
                 singleLine = true, keyboardOptions = KeyboardOptions(keyboardType = KeyboardType.Uri))
-            if (url.trim().startsWith("http://")) Text("HTTP не шифрует звук и токен. Используйте только в доверенной сети.",
+            if (url.trim().startsWith("http://")) Text("HTTP не шифрует звук и токен. Используй его только в доверенной сети.",
                 color = colors.error, style = MaterialTheme.typography.bodySmall)
             OutlinedTextField(token, { token = it }, Modifier.fillMaxWidth(), shape = RoundedCornerShape(14.dp),
                 label = { Text("Токен приложения", fontSize = 14.sp) }, singleLine = true,
                 visualTransformation = PasswordVisualTransformation(), keyboardOptions = KeyboardOptions(keyboardType = KeyboardType.Password))
-            Text("Токен хранится в файле .env на ПК.", style = MaterialTheme.typography.bodySmall)
+            Text("Скопируй SS_APP_TOKEN из файла .env на ПК.", style = MaterialTheme.typography.bodySmall)
             if (error.isNotEmpty()) Text(error, color = MaterialTheme.colorScheme.error)
         } },
         confirmButton = { ActionButton(if (busy) "Подключаю…" else "Подключить", Mark.Server,
@@ -192,7 +192,7 @@ fun StudentApp() {
                     Text("Стоп", fontWeight = FontWeight.SemiBold)
                 }
             } else {
-                Text("Умный студент", modifier = Modifier.weight(1f), fontSize = 19.sp, fontWeight = FontWeight.Bold)
+                Text("SmartStudent", modifier = Modifier.weight(1f), fontSize = 19.sp, fontWeight = FontWeight.Bold)
                 TextButton(onClick = { showSettings = true }, contentPadding = PaddingValues(horizontal = 6.dp)) {
                     Glyph(Mark.Server, 17)
                     Spacer(Modifier.width(6.dp))
@@ -213,7 +213,7 @@ fun StudentApp() {
             } catch (e: CancellationException) {
                 throw e
             } catch (_: Exception) {
-                error = "Вопрос не отправлен. Проверьте связь с ПК."
+                error = "Вопрос не отправлен. Проверь связь с ПК."
                 false
             }
         },

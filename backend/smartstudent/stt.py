@@ -248,7 +248,7 @@ class WhisperStream(AudioGain):
         except asyncio.CancelledError:
             raise
         except Exception:
-            await self.callback({"error": "Распознавание прервано; переподключите лекцию"})
+            await self.callback({"error": "Распознавание прервано. Подключись к лекции заново"})
 
     async def accept_segments(self, segments: list[dict]) -> None:
         for segment in segments:

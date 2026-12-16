@@ -75,8 +75,7 @@ class AnswerOverlay(private val context: Context, private val onAnswerNow: () ->
         setTextColor((if (primary) colors.onPrimary else colors.onSecondaryContainer).toArgb())
         background = GradientDrawable().apply {
             if (primary) {
-                orientation = GradientDrawable.Orientation.LEFT_RIGHT
-                setColors(intArrayOf(0xFFCAB8FF.toInt(), 0xFFAAA6FF.toInt(), 0xFF96C4FF.toInt()))
+                setColor(StudentColors.primary.toArgb())
             } else setColor(StudentColors.secondaryContainer.toArgb())
             cornerRadius = dp(12).toFloat()
         }

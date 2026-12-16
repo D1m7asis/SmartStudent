@@ -56,7 +56,7 @@ class ConnectionSettings(context: Context) {
 
 class Api(val base: String, val token: String) {
     init {
-        require(base.startsWith("https://") || (base.startsWith("http://") && privateServerAddress(base))) { "Укажите HTTPS-адрес или локальный IP компьютера" }
+        require(base.startsWith("https://") || (base.startsWith("http://") && privateServerAddress(base))) { "Введи HTTPS-адрес или локальный IP компьютера" }
         require(token.length >= 32) { "Нужен токен приложения" }
     }
     val client = OkHttpClient.Builder().connectTimeout(10, TimeUnit.SECONDS)

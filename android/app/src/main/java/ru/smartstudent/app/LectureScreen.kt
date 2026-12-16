@@ -101,8 +101,8 @@ fun LectureScreen(lecture: LectureView, canStart: Boolean, api: Api, onStart: ()
             val valid = meetingPattern.matches(link.trim())
             val jazz = link.trim().startsWith("https://salutejazz.ru/")
             MicArtwork(Modifier.fillMaxWidth().height(112.dp))
-            Text("Новая лекция", style = MaterialTheme.typography.headlineSmall, fontWeight = FontWeight.Bold)
-            Text("Вставь ссылку на Телемост или SaluteJazz. SmartStudent войдёт с ПК без камеры и микрофона.",
+            Text("Новая лекция", fontSize = 32.sp, lineHeight = 38.sp, letterSpacing = (-1).sp, fontWeight = FontWeight.Black)
+            Text("Вставь ссылку на Телемост или SaluteJazz. Я зайду с компьютера без камеры и микрофона.",
                 modifier = Modifier.padding(top = 8.dp, start = 12.dp, end = 18.dp, bottom = 18.dp),
                 style = MaterialTheme.typography.bodyMedium, color = colors.onSurfaceVariant, textAlign = TextAlign.Center)
             OutlinedTextField(link, { link = it }, Modifier.fillMaxWidth(), singleLine = true,
@@ -127,7 +127,7 @@ fun LectureScreen(lecture: LectureView, canStart: Boolean, api: Api, onStart: ()
                 Spacer(Modifier.width(8.dp))
                 Text("Начать с микрофона телефона")
             }
-            Text(if (lecture.status != "Готов к лекции") lecture.status else "Получи согласие на расшифровку и захват экрана.",
+            Text(if (lecture.status != "Готов к лекции") lecture.status else "Сначала спроси, можно ли расшифровывать речь и сохранять кадры встречи.",
                 style = MaterialTheme.typography.bodySmall, color = colors.onSurfaceVariant,
                 modifier = Modifier.padding(top = 14.dp), textAlign = TextAlign.Center)
         }

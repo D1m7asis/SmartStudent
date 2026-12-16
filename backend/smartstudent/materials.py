@@ -178,7 +178,7 @@ class Materials:
             message = (
                 str(exc)
                 if isinstance(exc, ValueError)
-                else f"Ошибка обработки ({type(exc).__name__}); проверьте установку OCR/индекса"
+                else f"Ошибка обработки ({type(exc).__name__}). Проверь установку OCR/индекса"
             )
             self.store.execute(
                 "UPDATE documents SET status='error',error=? WHERE id=?", (message[:300], document)
