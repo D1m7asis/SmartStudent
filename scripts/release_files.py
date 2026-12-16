@@ -6,6 +6,8 @@ ROOT = Path(__file__).resolve().parents[1]
 FILES = (
     "README.md",
     "LICENSE",
+    "android/LICENSE",
+    "backend/LICENSE",
     ".gitattributes",
     "NOTICE.md",
     "SECURITY.md",

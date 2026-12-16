@@ -4,6 +4,7 @@ from pathlib import Path
 
 def test_distribution_excludes_local_files(tmp_path):
     release = runpy.run_path(str(Path(__file__).parents[1] / "scripts" / "release_files.py"))
+    assert {"LICENSE", "android/LICENSE", "backend/LICENSE", "NOTICE.md"} <= set(release["FILES"])
     for name in (
         *release["FILES"],
         "scripts/start.ps1",
