@@ -30,6 +30,8 @@ FILES = (
     "android/gradle/wrapper/gradle-wrapper.jar",
     "android/gradle/wrapper/gradle-wrapper.properties",
     "android/app/proguard-rules.pro",
+    "docs/guide.md",
+    "docs/showcase/gallery.png",
     "docs/showcase/cover.svg",
     "docs/showcase/start.png",
     "docs/showcase/answers.png",
